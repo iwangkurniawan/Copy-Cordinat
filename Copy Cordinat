@@ -1,0 +1,56 @@
+local player = game.Players.LocalPlayer
+local hrp = player.Character:WaitForChild("HumanoidRootPart")
+
+-- GUI
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+local Frame = Instance.new("Frame", ScreenGui)
+local Label = Instance.new("TextLabel", Frame)
+local CopyButton = Instance.new("TextButton", Frame)
+
+-- Frame
+Frame.Size = UDim2.new(0, 300, 0, 100)
+Frame.Position = UDim2.new(0, 50, 0, 200)
+Frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+Frame.Active = true
+Frame.Draggable = true
+
+-- Label (koordinat)
+Label.Size = UDim2.new(1, -20, 0, 40)
+Label.Position = UDim2.new(0, 10, 0, 10)
+Label.BackgroundTransparency = 1
+Label.TextColor3 = Color3.fromRGB(255, 255, 255)
+Label.Font = Enum.Font.SourceSansBold
+Label.TextSize = 18
+
+-- Tombol Copy
+CopyButton.Size = UDim2.new(1, -20, 0, 30)
+CopyButton.Position = UDim2.new(0, 10, 0, 60)
+CopyButton.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+CopyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CopyButton.Font = Enum.Font.SourceSansBold
+CopyButton.TextSize = 18
+CopyButton.Text = "Copy Koordinat"
+
+-- Update posisi setiap 0.2 detik
+task.spawn(function()
+    while true do
+        if hrp then
+            Label.Text = "Posisi: " .. tostring(hrp.Position)
+        end
+        task.wait(0.2)
+    end
+end)
+
+-- Fungsi copy koordinat ke clipboard
+CopyButton.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard("Vector3.new("..hrp.Position.X..", "..hrp.Position.Y..", "..hrp.Position.Z..")")
+        CopyButton.Text = "Copied!"
+        task.wait(1)
+        CopyButton.Text = "Copy Koordinat"
+    else
+        CopyButton.Text = "Executor Tidak Support"
+        task.wait(1.5)
+        CopyButton.Text = "Copy Koordinat"
+    end
+end)
